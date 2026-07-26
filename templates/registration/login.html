@@ -1,0 +1,198 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>CFE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(
+                135deg,
+                #00543f,
+                #007a53,
+                #00a878
+            );
+        }
+
+        .login {
+            width: 100%;
+            max-width: 420px;
+            padding: 42px 38px;
+            border-radius: 24px;
+            background-color: white;
+            box-shadow: 0 24px 70px rgba(0, 45, 34, 0.28);
+        }
+
+        .logo {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .logo img {
+            width: 230px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 8px;
+            color: #344b44;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .campo input {
+            width: 100%;
+            height: 52px;
+            padding: 0 15px;
+            border: 1px solid #cad8d3;
+            border-radius: 12px;
+            background-color: #f8fbfa;
+            font-size: 16px;
+        }
+
+        .campo input:focus {
+            outline: none;
+            border-color: #007a53;
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(0, 122, 83, 0.13);
+        }
+
+        .boton {
+            width: 100%;
+            height: 54px;
+            margin-top: 6px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(
+                135deg,
+                #00543f,
+                #00a878
+            );
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            opacity: 0.92;
+        }
+
+        .mensaje-error {
+            margin-bottom: 20px;
+            padding: 13px;
+            border-radius: 9px;
+            background-color: #fff0ee;
+            color: #8f1f17;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        @media (max-width: 500px) {
+            .login {
+                padding: 35px 25px;
+            }
+
+            .logo img {
+                width: 190px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login">
+
+        <div class="logo">
+            <img
+                src="{% static 'images/logo_cfe.png' %}"
+                alt="Logo CFE"
+            >
+        </div>
+
+        {% if form.errors %}
+            <div class="mensaje-error">
+                El usuario o la contraseña son incorrectos.
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="campo">
+                <label for="id_username">
+                    Usuario
+                </label>
+
+                <input
+                    type="text"
+                    name="username"
+                    id="id_username"
+                    placeholder="Escribe tu usuario"
+                    autocomplete="username"
+                    required
+                    autofocus
+                >
+            </div>
+
+            <div class="campo">
+                <label for="id_password">
+                    Contraseña
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    id="id_password"
+                    placeholder="Escribe tu contraseña"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            {% if next %}
+                <input
+                    type="hidden"
+                    name="next"
+                    value="{{ next }}"
+                >
+            {% endif %}
+
+            <button type="submit" class="boton">
+                Iniciar sesión
+            </button>
+        </form>
+
+    </main>
+
+</body>
+</html>

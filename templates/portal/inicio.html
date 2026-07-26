@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Portal de Software CFE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 7%;
+            background: #006847;
+            color: white;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .usuario {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .salir {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 7px;
+            background: #b91c1c;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        main {
+            width: 86%;
+            max-width: 1150px;
+            margin: 40px auto;
+        }
+
+        .bienvenida {
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 14px;
+            background: white;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .bienvenida h2 {
+            margin-top: 0;
+            color: #006847;
+        }
+
+        .lista {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .programa {
+            padding: 25px;
+            border-radius: 14px;
+            background: white;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .programa h3 {
+            margin-top: 0;
+            color: #006847;
+        }
+
+        .version {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .descargar {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 18px;
+            border-radius: 7px;
+            background: #006847;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .descargar:hover {
+            background: #005039;
+        }
+
+        .sin-programas {
+            padding: 30px;
+            border-radius: 14px;
+            background: white;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Portal de Software CFE</h1>
+
+        <div class="usuario">
+            <span>{{ request.user.username }}</span>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="salir">
+                    Cerrar sesión
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <main>
+        <section class="bienvenida">
+            <h2>
+                Bienvenido, {{ request.user.first_name|default:request.user.username }}
+            </h2>
+
+            {% if request.user.is_superuser %}
+                <p>
+                    Cuenta de administrador. Puedes ver todos los programas.
+                </p>
+            {% elif area %}
+                <p>
+                    Área asignada:
+                    <strong>{{ area.nombre }}</strong>
+                </p>
+            {% else %}
+                <p>
+                    Tu cuenta todavía no tiene un área asignada.
+                    Comunícate con el administrador.
+                </p>
+            {% endif %}
+        </section>
+
+        <h2>Programas disponibles</h2>
+
+        {% if programas %}
+            <section class="lista">
+
+                {% for programa in programas %}
+                    <article class="programa">
+                        <h3>{{ programa.nombre }}</h3>
+
+                        {% if programa.version %}
+                            <p class="version">
+                                Versión: {{ programa.version }}
+                            </p>
+                        {% endif %}
+
+                        <p>
+                            {{ programa.descripcion|default:"Sin descripción." }}
+                        </p>
+
+                        <a
+                            class="descargar"
+                            href="{% url 'portal:descargar_programa' programa.id %}"
+                        >
+                            Descargar programa
+                        </a>
+                    </article>
+                {% endfor %}
+
+            </section>
+        {% else %}
+            <div class="sin-programas">
+                No hay programas disponibles para tu cuenta.
+            </div>
+        {% endif %}
+    </main>
+
+</body>
+</html>
